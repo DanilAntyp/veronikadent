@@ -90,7 +90,7 @@ export default function PriceList({ tab, setTab, onBooking }) {
   const total = pickedList.reduce((s, i) => s + i.price, 0)
 
   return (
-    <section className="prices" id="prices">
+    <section className="prices" id="price-list">
       <div className="prices__inner">
         <div className="container">
           <div className="prices__head">

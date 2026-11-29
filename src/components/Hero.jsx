@@ -82,7 +82,7 @@ export default function Hero({ onBooking }) {
             <button className="btn" onClick={onBooking} data-magnetic>
               <FiCalendar size={18} /> Записатися на прийом
             </button>
-            <a href="#prices" className="btn btn--ghost" data-magnetic>
+            <a href="#price-list" className="btn btn--ghost" data-magnetic>
               Подивитися ціни <FiArrowDownRight size={18} />
             </a>
           </div>

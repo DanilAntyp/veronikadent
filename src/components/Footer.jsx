@@ -20,7 +20,7 @@ const pin = L.divIcon({
 const nav = [
   ['#about', 'Про нас'],
   ['#services', 'Послуги'],
-  ['#prices', 'Ціни'],
+  ['#price-list', 'Ціни'],
   ['#doctors', 'Лікарі'],
   ['#gallery', 'Результати'],
   ['#reviews', 'Відгуки'],

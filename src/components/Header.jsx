@@ -6,7 +6,7 @@ import './Header.css'
 const navLinks = [
   { href: '#about', label: 'Про нас' },
   { href: '#services', label: 'Послуги' },
-  { href: '#prices', label: 'Ціни' },
+  { href: '#price-list', label: 'Ціни' },
   { href: '#doctors', label: 'Лікарі' },
   { href: '#reviews', label: 'Відгуки' },
   { href: '#contacts', label: 'Контакти' },

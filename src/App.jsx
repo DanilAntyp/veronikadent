@@ -22,6 +22,11 @@ export default function App() {
   useInteractions()
 
   useEffect(() => {
+    // The public Google Maps services link still uses the old price fragment.
+    if (window.location.hash === '#prices') {
+      window.history.replaceState(window.history.state, '', '#services')
+    }
+
     const section = document.getElementById(window.location.hash.slice(1))
     if (!section) return
 
@@ -36,7 +41,7 @@ export default function App() {
 
   const showPrices = useCallback((tab) => {
     setPriceTab(tab)
-    document.getElementById('prices')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    document.getElementById('price-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [])
 
   return (
