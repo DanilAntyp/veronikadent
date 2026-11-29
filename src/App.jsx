@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import { FiCalendar } from 'react-icons/fi'
 import { useScrollReveal } from './hooks/useScrollReveal'
 import { useInteractions } from './hooks/useInteractions'
@@ -20,6 +20,17 @@ export default function App() {
 
   useScrollReveal()
   useInteractions()
+
+  useEffect(() => {
+    const section = document.getElementById(window.location.hash.slice(1))
+    if (!section) return
+
+    // React renders the sections after the browser's initial fragment lookup.
+    const frame = window.requestAnimationFrame(() => {
+      section.scrollIntoView({ behavior: 'instant', block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   const openBooking = useCallback(() => setIsModalOpen(true), [])
 
