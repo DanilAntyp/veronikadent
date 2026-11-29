@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/%23prices",
+      "destination": "/#services",
+      "permanent": false
+    }
+  ]
+}
