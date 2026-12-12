@@ -36,7 +36,7 @@ export default function BookingModal({ isOpen, onClose }) {
         <p className="modal__sub">Оберіть зручний спосіб зв’язку — ми відповімо якнайшвидше!</p>
 
         <div className="modal__options">
-          <a href="tel:0502121394" className="opt opt--phone" onClick={onClose}>
+          <a href="tel:+380502121394" className="opt opt--phone" onClick={onClose}>
             <span className="opt__ic"><FiPhone size={24} /></span>
             <span className="opt__txt"><strong>Зателефонувати</strong><small>050 212 13 94</small></span>
             <FiArrowUpRight className="opt__arrow" size={22} />

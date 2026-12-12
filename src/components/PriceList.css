@@ -126,7 +126,8 @@
 .prices__found b { color: var(--butter); }
 
 /* ── Категорії ── */
-.pcat + .pcat { margin-top: clamp(40px, 6vw, 70px); }
+.pcat[hidden] { display: none; }
+.pcat:not([hidden]) ~ .pcat:not([hidden]) { margin-top: clamp(40px, 6vw, 70px); }
 .pcat__head {
   display: flex;
   align-items: center;

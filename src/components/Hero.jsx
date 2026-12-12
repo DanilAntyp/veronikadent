@@ -55,18 +55,21 @@ export default function Hero({ onBooking }) {
             <span className="line-mask" style={{ '--i': 1 }}>
               <span>
                 де{' '}
-                <span className="rot" aria-live="polite">
+                <span className="sr-only">діти</span>
+                <span className="rot" aria-hidden="true">
                   {words.map((word, i) => (
-                    <span key={word} className={`rot__w ${i === w ? 'is-on' : ''} ${i === (w - 1 + words.length) % words.length ? 'is-out' : ''}`}>
-                      {word}
-                    </span>
+                    <span
+                      key={word}
+                      data-w={word}
+                      className={`rot__w ${i === w ? 'is-on' : ''} ${i === (w - 1 + words.length) % words.length ? 'is-out' : ''}`}
+                    />
                   ))}
                   <svg className="rot__squiggle" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M2 12 C 30 2, 50 20, 80 10 S 130 2, 160 12 S 190 16, 198 8" />
                   </svg>
                 </span>
-                <span className="hero__pill" data-depth="-8">
-                  <img src="/images/opt/team.jpg" alt="" />
+                <span className="hero__pill" data-depth="-8" aria-hidden="true">
+                  <img src="/images/opt/team-640.webp" alt="" width="640" height="466" decoding="async" />
                 </span>
               </span>
             </span>
@@ -106,7 +109,20 @@ export default function Hero({ onBooking }) {
         <div className="hero__visual">
           <div className="hero__blob" data-depth="14" />
           <div className="hero__arch">
-            <img src="/images/opt/team.jpg" alt="Команда клініки Vero.nikadent" />
+            <picture>
+              <source
+                type="image/webp"
+                srcSet="/images/opt/team-640.webp 640w, /images/opt/team-1200.webp 1200w"
+                sizes="(max-width: 760px) 92vw, 45vw"
+              />
+              <img
+                src="/images/opt/team.jpg"
+                alt="Команда дитячої та сімейної стоматології Vero.nikadent у Крюківщині"
+                width="1800"
+                height="1310"
+                fetchpriority="high"
+              />
+            </picture>
           </div>
 
           <div className="hero__stamp" data-depth="-18">

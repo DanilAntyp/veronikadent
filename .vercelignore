@@ -3,3 +3,4 @@ src/images
 dist
 .env.local
 .env*.local
+.ssr

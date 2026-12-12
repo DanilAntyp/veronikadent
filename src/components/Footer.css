@@ -99,7 +99,7 @@
 }
 .foot__route:hover { background: var(--blue); transform: translateY(-3px); }
 
-.map-pin { background: none; border: none; }
+.foot__map .map-pin { background: none; border: none; }
 .map-pin__dot {
   position: absolute; inset: 6px;
   border-radius: 50%;

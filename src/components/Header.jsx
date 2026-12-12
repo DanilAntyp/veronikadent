@@ -57,7 +57,7 @@ export default function Header({ onBooking }) {
           </nav>
 
           <div className="hdr__actions">
-            <a href="tel:0502121394" className="hdr__phone">
+            <a href="tel:+380502121394" className="hdr__phone">
               <span className="hdr__phone-icon"><FiPhone size={15} /></span>
               <span>050 212 13 94</span>
             </a>
@@ -86,7 +86,7 @@ export default function Header({ onBooking }) {
           ))}
         </nav>
         <div className="menu__bottom">
-          <a href="tel:0502121394" className="menu__phone" tabIndex={open ? 0 : -1}>050 212 13 94</a>
+          <a href="tel:+380502121394" className="menu__phone" tabIndex={open ? 0 : -1}>050 212 13 94</a>
           <a href="https://www.instagram.com/vero.nikadent/" target="_blank" rel="noopener noreferrer" className="menu__ig" tabIndex={open ? 0 : -1}>
             <FiInstagram /> @vero.nikadent
           </a>

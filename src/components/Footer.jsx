@@ -1,21 +1,26 @@
-import React from 'react'
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { FiPhone, FiMapPin, FiClock, FiInstagram, FiArrowUpRight, FiArrowUp } from 'react-icons/fi'
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
-import L from 'leaflet'
 import Logo from './Logo'
+import { ADDRESS, HOURS, INSTAGRAM_URL, MAPS_URL, PHONE_DISPLAY, PHONE_TEL } from '../data/clinic'
 import './Footer.css'
 
-// вул. Відродження 5, Крюківщина, Київська обл., 08136
-const CLINIC_POS = [50.3812693, 30.3845729]
-const MAPS_URL = 'https://maps.app.goo.gl/6eArZnWYadFTx1R59?g_st=it'
+// Leaflet працює лише в браузері, тому мапа — окремий чанк, що вантажиться за потреби.
+const ClinicMap = lazy(() => import('./ClinicMap'))
 
-const pin = L.divIcon({
-  className: 'map-pin',
-  html: '<span class="map-pin__dot">🦷</span><span class="map-pin__pulse"></span>',
-  iconSize: [56, 56],
-  iconAnchor: [28, 28],
-  popupAnchor: [0, -28],
-})
+function useNearViewport(margin = '600px') {
+  const ref = useRef(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || near) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setNear(true); io.disconnect() }
+    }, { rootMargin: margin })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [near, margin])
+  return [ref, near]
+}
 
 const nav = [
   ['#about', 'Про нас'],
@@ -27,6 +32,7 @@ const nav = [
 ]
 
 export default function Footer({ onBooking }) {
+  const [mapRef, showMap] = useNearViewport()
   const go = (e, href) => {
     e.preventDefault()
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -49,8 +55,8 @@ export default function Footer({ onBooking }) {
             <button className="btn btn--light" onClick={onBooking} data-magnetic>
               Записатися онлайн <FiArrowUpRight size={18} />
             </button>
-            <a href="tel:0502121394" className="cta__phone" data-magnetic>
-              <FiPhone size={18} /> 050 212 13 94
+            <a href={PHONE_TEL} className="cta__phone" data-magnetic>
+              <FiPhone size={18} /> {PHONE_DISPLAY}
             </a>
           </div>
         </div>
@@ -67,49 +73,39 @@ export default function Footer({ onBooking }) {
               <span className="foot__ic"><FiMapPin /></span>
               <div>
                 <small>Адреса</small>
-                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">вул. Відродження 5, Крюківщина, Київська обл., 08136</a>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">{ADDRESS}</a>
               </div>
             </li>
             <li data-reveal style={{ '--d': '160ms' }}>
               <span className="foot__ic"><FiPhone /></span>
               <div>
                 <small>Телефон</small>
-                <a href="tel:0502121394">050 212 13 94</a>
+                <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
               </div>
             </li>
             <li data-reveal style={{ '--d': '220ms' }}>
               <span className="foot__ic"><FiClock /></span>
               <div>
                 <small>Графік роботи</small>
-                <span>Понеділок – Субота, 9:00 – 20:00</span>
+                <span>{HOURS}</span>
               </div>
             </li>
             <li data-reveal style={{ '--d': '280ms' }}>
               <span className="foot__ic"><FiInstagram /></span>
               <div>
                 <small>Instagram</small>
-                <a href="https://www.instagram.com/vero.nikadent/" target="_blank" rel="noopener noreferrer">@vero.nikadent</a>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@vero.nikadent</a>
               </div>
             </li>
           </ul>
         </div>
 
-        <div className="foot__map" data-reveal="clip">
-          <MapContainer center={CLINIC_POS} zoom={16} scrollWheelZoom={false} className="foot__leaflet">
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
-            <Marker position={CLINIC_POS} icon={pin}>
-              <Popup>
-                <div className="map-pop">
-                  <strong>Vero.nikadent</strong>
-                  <span>вул. Відродження 5, Крюківщина</span>
-                  <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Прокласти маршрут →</a>
-                </div>
-              </Popup>
-            </Marker>
-          </MapContainer>
+        <div className="foot__map" data-reveal="clip" ref={mapRef}>
+          {showMap && (
+            <Suspense fallback={null}>
+              <ClinicMap />
+            </Suspense>
+          )}
           <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="foot__route">
             Відкрити в Google Maps <FiArrowUpRight />
           </a>

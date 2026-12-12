@@ -5,6 +5,9 @@ import './PriceList.css'
 
 const PDF = '/pricelist/price-list.pdf'
 
+// useLayoutEffect не працює під час пререндерингу на сервері
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
 const plural = (n) => {
   const a = n % 10, b = n % 100
   if (a === 1 && b !== 11) return 'послугу'
@@ -42,7 +45,7 @@ export default function PriceList({ tab, setTab, onBooking }) {
   )
 
   // Позиція «повзунка» під активною вкладкою
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const wrap = tabsRef.current
     const btn = wrap?.querySelector(`[data-tab="${tab}"]`)
     if (!btn) return
@@ -62,19 +65,19 @@ export default function PriceList({ tab, setTab, onBooking }) {
   }, [tab])
 
   const query = q.trim()
-  const visible = useMemo(() => {
-    const cats = query || tab === 'all' ? priceCategories : priceCategories.filter((c) => c.id === tab)
-    if (!query) return cats
+  // Усі категорії завжди є в розмітці (щоб пошуковики бачили весь прайс),
+  // неактивні вкладки просто приховані атрибутом hidden.
+  const cats = useMemo(() => {
+    if (!query) return priceCategories.map((c) => ({ ...c, shown: tab === 'all' || c.id === tab }))
     const nq = norm(query)
-    return cats
-      .map((c) => ({
-        ...c,
-        groups: c.groups
-          .map((g) => ({ ...g, items: g.items.filter(([n, , note]) => norm(n).includes(nq) || (note && norm(note).includes(nq)) || norm(g.title).includes(nq)) }))
-          .filter((g) => g.items.length),
-      }))
-      .filter((c) => c.groups.length)
+    return priceCategories.map((c) => {
+      const groups = c.groups
+        .map((g) => ({ ...g, items: g.items.filter(([n, , note]) => norm(n).includes(nq) || (note && norm(note).includes(nq)) || norm(g.title).includes(nq)) }))
+        .filter((g) => g.items.length)
+      return { ...c, groups, shown: groups.length > 0 }
+    })
   }, [tab, query])
+  const visible = cats.filter((c) => c.shown)
 
   const found = visible.reduce((s, c) => s + countItems(c), 0)
 
@@ -156,12 +159,14 @@ export default function PriceList({ tab, setTab, onBooking }) {
                 <span>🦷</span>
                 <h3>Такої послуги в прайсі немає</h3>
                 <p>Зателефонуйте нам — підкажемо, чи можемо допомогти.</p>
-                <a href="tel:0502121394" className="btn btn--light btn--sm">050 212 13 94</a>
+                <a href="tel:+380502121394" className="btn btn--light btn--sm">050 212 13 94</a>
               </div>
             )}
 
-            {visible.map((c, ci) => (
-              <div className="pcat" key={c.id} style={{ '--c': c.color, '--cs': c.soft }}>
+            {cats.map((c) => {
+              const ci = Math.max(0, visible.indexOf(c))
+              return (
+              <div className="pcat" key={c.id} style={{ '--c': c.color, '--cs': c.soft }} hidden={!c.shown}>
                 <div className="pcat__head" style={{ '--i': ci }}>
                   <span className="pcat__emoji">{c.emoji}</span>
                   <h3>{c.title}</h3>
@@ -204,7 +209,8 @@ export default function PriceList({ tab, setTab, onBooking }) {
                   ))}
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
 
           <p className="prices__note">

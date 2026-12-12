@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.veronikadent.com.ua/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://www.veronikadent.com.ua/images/opt/team.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.veronikadent.com.ua/images/opt/kabinet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.veronikadent.com.ua/images/opt/veronika.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.veronikadent.com.ua/images/rooms/vkhod.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.veronikadent.com.ua/images/rooms/room1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.veronikadent.com.ua/pricelist/price-list.pdf</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>

@@ -3,14 +3,14 @@ import { FiChevronLeft, FiChevronRight, FiMove } from 'react-icons/fi'
 import './Gallery.css'
 
 const rooms = [
-  { label: 'Кабінет лікаря', src: '/images/opt/kabinet.jpg' },
-  { label: 'Затишний простір', src: '/images/rooms/room1.jpg' },
-  { label: 'Вхід до клініки', src: '/images/rooms/vkhod.jpg' },
+  { label: 'Кабінет лікаря', alt: 'Стоматологічний кабінет клініки Vero.nikadent', src: '/images/opt/kabinet.jpg', w: 1050, h: 1400 },
+  { label: 'Затишний простір', alt: 'Зона очікування стоматології Vero.nikadent', src: '/images/rooms/room1.jpg', w: 960, h: 1280 },
+  { label: 'Вхід до клініки', alt: 'Вхід до стоматології Vero.nikadent у Крюківщині', src: '/images/rooms/vkhod.jpg', w: 960, h: 1280 },
 ]
 
 const cases = [
-  { before: '/images/opt/before1.jpg', after: '/images/opt/after1.jpg', name: 'Результат лікування', desc: 'Комплексне відновлення усмішки' },
-  { before: '/images/opt/before2.jpg', after: '/images/opt/after2.jpg', name: 'Ортодонтія', desc: 'Вирівнювання зубів та корекція прикусу' },
+  { before: '/images/opt/before1.jpg', after: '/images/opt/after1.jpg', bw: 1100, bh: 666, aw: 1100, ah: 719, name: 'Результат лікування', desc: 'Комплексне відновлення усмішки' },
+  { before: '/images/opt/before2.jpg', after: '/images/opt/after2.jpg', bw: 1100, bh: 815, aw: 1100, ah: 626, name: 'Ортодонтія', desc: 'Вирівнювання зубів та корекція прикусу' },
 ]
 
 /** Порівняння «до/після» з повзунком, який можна тягнути */
@@ -47,9 +47,9 @@ function Compare({ item }) {
       style={{ '--pos': `${pos}%` }}
       data-cursor
     >
-      <img src={item.after} alt="Після лікування" draggable="false" />
+      <img src={item.after} alt={`Після лікування: ${item.desc.toLowerCase()}`} width={item.aw} height={item.ah} loading="lazy" decoding="async" draggable="false" />
       <div className="cmp__before">
-        <img src={item.before} alt="До лікування" draggable="false" />
+        <img src={item.before} alt={`До лікування: ${item.desc.toLowerCase()}`} width={item.bw} height={item.bh} loading="lazy" decoding="async" draggable="false" />
       </div>
       <span className="cmp__label cmp__label--b">До</span>
       <span className="cmp__label cmp__label--a">Після</span>
@@ -110,7 +110,7 @@ export default function Gallery() {
               aria-label="Наступне фото клініки">
               {rooms.map((r, i) => (
                 <figure key={r.src} className="stack__card" style={{ '--o': order[i] }}>
-                  <img src={r.src} alt={r.label} loading="lazy" draggable="false" />
+                  <img src={r.src} alt={r.alt} width={r.w} height={r.h} loading="lazy" decoding="async" draggable="false" />
                   <figcaption>{r.label}</figcaption>
                 </figure>
               ))}

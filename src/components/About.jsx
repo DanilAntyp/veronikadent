@@ -22,9 +22,11 @@ const counters = [
 /** Лічильник, що «докручується» при появі на екрані */
 function Counter({ to, suffix }) {
   const ref = useRef(null)
-  const [v, setV] = useState(0)
+  // У згенерованому HTML — фінальне число (його бачать пошуковики), у браузері анімуємо від 0.
+  const [v, setV] = useState(to)
   useEffect(() => {
     const el = ref.current
+    setV(0)
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       io.disconnect()
@@ -85,7 +87,14 @@ export default function About() {
 
         <div className="about__grid">
           <div className="about__photo" data-reveal="clip" ref={photoRef}>
-            <img src="/images/opt/team.jpg" alt="Команда Vero.nikadent у кабінеті" loading="lazy" />
+            <img
+              src="/images/opt/team-1200.webp"
+              alt="Команда стоматології Vero.nikadent у кабінеті"
+              width="1200"
+              height="873"
+              loading="lazy"
+              decoding="async"
+            />
             <span className="about__photo-tag">Де турбота стає традицією 💙</span>
           </div>
 

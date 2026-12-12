@@ -217,6 +217,15 @@ section { position: relative; }
 .float-cta .btn { width: 100%; box-shadow: 0 12px 40px rgba(20,38,63,.3); }
 @media (max-width: 760px) { .float-cta { display: block; } }
 
+/* Текст лише для скрінрідерів і пошукових систем (дублює видимий вміст) */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
 /* Leaflet */
 .leaflet-container { font-family: var(--f-body) !important; }
 

@@ -77,6 +77,8 @@
   filter: blur(6px);
   transition: transform .8s var(--ease), opacity .6s var(--ease), filter .6s;
 }
+/* Слова виводяться через CSS, щоб текст H1 для пошуковиків був одним реченням («…де діти перестають…») */
+.rot__w::before { content: attr(data-w); }
 .rot__w.is-on { opacity: 1; transform: none; filter: none; }
 .rot__w.is-out { transform: translateY(-110%) rotate(-6deg); transition-duration: .6s, .3s, .3s; }
 .rot__squiggle {
@@ -182,6 +184,7 @@
   from { clip-path: inset(100% 0 0 0 round 110px 110px 44px 44px); }
   to { clip-path: inset(0 0 0 0 round 110px 110px 44px 44px); }
 }
+.hero__arch picture { display: contents; }
 .hero__arch img {
   width: 100%; height: 100%;
   object-fit: cover;
