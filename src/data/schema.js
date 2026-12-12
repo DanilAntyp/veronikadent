@@ -4,7 +4,7 @@
 // розмічати рейтинги, зібрані на інших сайтах, і «самохвальні» відгуки LocalBusiness.
 import { priceCategories } from './prices'
 import { doctors } from './team'
-import { CLINIC_POS, INSTAGRAM_URL } from './clinic'
+import { CLINIC_POS, INSTAGRAM_URL, SERVICE_AREAS } from './clinic'
 
 export const SITE_URL = 'https://www.veronikadent.com.ua/'
 const abs = (path) => new URL(encodeURI(path), SITE_URL).href
@@ -44,6 +44,10 @@ export function structuredData() {
         opens: '09:00',
         closes: '20:00',
       },
+    ],
+    areaServed: [
+      { '@type': 'Place', name: 'Крюківщина' },
+      ...SERVICE_AREAS.map((a) => ({ '@type': a.type || 'Place', name: a.name })),
     ],
     sameAs: [INSTAGRAM_URL],
     medicalSpecialty: ['https://schema.org/Dentistry', 'https://schema.org/Pediatric'],

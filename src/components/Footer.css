@@ -57,6 +57,7 @@
   padding-bottom: clamp(60px, 8vw, 100px);
 }
 .foot__title { font-size: clamp(32px, 4.4vw, 60px); margin-bottom: 32px; letter-spacing: -0.035em; }
+.foot__area { margin: -14px 0 26px; max-width: 48ch; color: var(--muted); font-size: 16px; line-height: 1.6; }
 .foot__contacts { list-style: none; display: grid; gap: 12px; }
 .foot__contacts li {
   display: flex; align-items: center; gap: 16px;

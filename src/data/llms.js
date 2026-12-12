@@ -2,7 +2,7 @@
 // (ChatGPT, Perplexity, Claude тощо). Створюється під час збірки з тих самих даних, що й сайт.
 import { priceCategories, minPrice, formatPrice } from './prices'
 import { doctors } from './team'
-import { ADDRESS, HOURS, INSTAGRAM_URL, PHONE_DISPLAY } from './clinic'
+import { ADDRESS, HOURS, INSTAGRAM_URL, PHONE_DISPLAY, SERVICE_AREA_TEXT } from './clinic'
 import { SITE_URL } from './schema'
 
 export function llmsTxt() {
@@ -23,6 +23,8 @@ export function llmsTxt() {
 - Сайт: ${SITE_URL}
 - Instagram: ${INSTAGRAM_URL}
 - Google Maps: https://maps.app.goo.gl/6eArZnWYadFTx1R59
+
+${SERVICE_AREA_TEXT}
 
 ## Послуги та ціни
 

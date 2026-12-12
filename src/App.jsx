@@ -13,6 +13,7 @@ import Gallery from './components/Gallery'
 import Reviews from './components/Reviews'
 import Footer from './components/Footer'
 import BookingModal from './components/BookingModal'
+import { track } from './analytics'
 
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -37,7 +38,10 @@ export default function App() {
     return () => window.cancelAnimationFrame(frame)
   }, [])
 
-  const openBooking = useCallback(() => setIsModalOpen(true), [])
+  const openBooking = useCallback(() => {
+    setIsModalOpen(true)
+    track('booking_open')
+  }, [])
 
   const showPrices = useCallback((tab) => {
     setPriceTab(tab)

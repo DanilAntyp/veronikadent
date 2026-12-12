@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { FiPhone, FiMapPin, FiClock, FiInstagram, FiArrowUpRight, FiArrowUp } from 'react-icons/fi'
 import Logo from './Logo'
-import { ADDRESS, HOURS, INSTAGRAM_URL, MAPS_URL, PHONE_DISPLAY, PHONE_TEL } from '../data/clinic'
+import { ADDRESS, HOURS, INSTAGRAM_URL, MAPS_URL, PHONE_DISPLAY, PHONE_TEL, SERVICE_AREA_TEXT } from '../data/clinic'
 import './Footer.css'
 
 // Leaflet працює лише в браузері, тому мапа — окремий чанк, що вантажиться за потреби.
@@ -67,6 +67,7 @@ export default function Footer({ onBooking }) {
         <div className="foot__info">
           <span className="eyebrow" data-reveal>Як нас знайти</span>
           <h2 className="foot__title" data-reveal style={{ '--d': '60ms' }}>Ми поруч з вами</h2>
+          <p className="foot__area" data-reveal style={{ '--d': '80ms' }}>{SERVICE_AREA_TEXT}</p>
 
           <ul className="foot__contacts">
             <li data-reveal style={{ '--d': '100ms' }}>
